@@ -1,0 +1,10 @@
+{
+  "aciklama": "Kör test. Bu etiketler, kurallar bu metinlerde hiç çalıştırılmadan önce yazıldı ve commit edildi. Kurallar bu sonuçlara göre düzeltilmedi.",
+  "belgeler": {
+    "commonvoice": { "DEGISIKLIK": "Mozilla may decide to update these Terms", "SORUMLULUK": "is limited to $500", "FESIH": "suspend or end anyone’s access", "TAZMINAT": "indemnify and hold Mozilla harmless", "LISANS": "Mozilla may offer all of the contributions" },
+    "mdnplus": { "DEGISIKLIK": "Mozilla may decide to update these Terms", "YENILEME": "Your plan renews automatically", "SORUMLULUK": "is limited to $500", "FESIH": "suspend or end anyone’s access", "TAZMINAT": "indemnify and hold Mozilla harmless" },
+    "cloudup": { "DEGISIKLIK": "we have to change the legal terms", "TAHKIM": "final and binding arbitration", "SORUMLULUK": "liability shall not exceed $5.23", "FESIH": "suspend or end the Services at any time", "LISANS": "You grant us a non-exclusive", "TAZMINAT": "You will indemnify" },
+    "crowdsignal": { "DEGISIKLIK": "modify or replace any part of this Agreement", "YENILEME": "will automatically renew", "SORUMLULUK": "BE LIABLE TO YOU", "FESIH": "with or without notice, suspend or terminate your access", "IADE_YOK": "no obligation to provide a refund", "TAZMINAT": "indemnify and hold harmless the owners" },
+    "ghmarketplace": { "DEGISIKLIK": "by the posting by GitHub of a revised version", "SORUMLULUK": "GitHub will not be liable to you", "IADE_YOK": "There will be no refunds or credits", "TAZMINAT": "You agree to indemnify us", "MAHKEME": "must be brought in a tribunal" }
+  }
+}
