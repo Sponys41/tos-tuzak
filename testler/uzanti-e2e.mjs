@@ -1,0 +1,20 @@
+// Uzantıyı gerçek Chromium'a yükler. Testte simgeye basılamadığı için geçici kopyaya yalnızca 127.0.0.1 izni eklenir.
+import { chromium } from 'playwright'; import assert from 'node:assert/strict'; import { cp, mkdtemp, readFile, writeFile, mkdir } from 'node:fs/promises'; import os from 'node:os'; import path from 'node:path';
+import { sunucu } from '../demo/sunucu.mjs';
+await new Promise((r) => sunucu.listen(0, '127.0.0.1', r));
+const g = await mkdtemp(path.join(os.tmpdir(), 'tuzak-')), u = path.join(g, 'u'); await cp('uzanti', u, { recursive: true });
+const m = JSON.parse(await readFile(u + '/manifest.json')); m.host_permissions = ['http://127.0.0.1/*']; await writeFile(u + '/manifest.json', JSON.stringify(m));
+const b = await chromium.launchPersistentContext(path.join(g, 'profil'), { channel: process.env.CHROME ? undefined : 'chromium', executablePath: process.env.CHROME, headless: true, args: [`--disable-extensions-except=${u}`, `--load-extension=${u}`], viewport: { width: 1100, height: 800 } });
+const isci = b.serviceWorkers()[0] ?? await b.waitForEvent('serviceworker'), kimlik = new URL(isci.url()).host;
+const s = await b.newPage(); await s.goto(`http://127.0.0.1:${sunucu.address().port}/tuzakli.html`);
+const sekme = await isci.evaluate(async () => (await chrome.tabs.query({ url: 'http://127.0.0.1/*' }))[0].id);
+const p = await b.newPage(); await p.setViewportSize({ width: 400, height: 900 }); const hata = []; p.on('pageerror', (h) => hata.push(h.message));
+await p.goto(`chrome-extension://${kimlik}/panel.html?sekme=${sekme}`); await p.waitForSelector('.skor');
+const t = await p.innerText('body');
+assert.match(t, /yapay zekâyı yönlendirmeye çalışıyor/); assert.match(t, /görünmeyen 3 metin parçası/); assert.match(t, /hukuki tavsiye vermez/);
+assert.match(t, /Riskli maddeler \(9\)/); assert.ok(!t.includes('this agreement is safe'));
+await p.click('summary >> nth=0'); await p.click('details[open] button >> nth=0'); await p.waitForTimeout(200);
+assert.equal(await s.evaluate(() => CSS.highlights.size), 1); assert.equal(await p.innerText('details[open] button >> nth=0'), 'Sayfada göster');
+await mkdir('ekranlar', { recursive: true }); await p.screenshot({ path: 'ekranlar/panel.png', fullPage: true }); assert.deepEqual(hata, []);
+const d = await b.newPage(); await d.setViewportSize({ width: 1280, height: 780 }); await d.goto(`http://127.0.0.1:${sunucu.address().port}/`); await d.frameLocator('#panel').locator('.skor').waitFor(); await d.screenshot({ path: 'ekranlar/demo.png' });
+await b.close(); sunucu.close(); console.log('Uzantı testi geçti');

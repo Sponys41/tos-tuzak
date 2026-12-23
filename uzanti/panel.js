@@ -2,12 +2,12 @@ import { incele } from './motor/rapor.js';
 import { modelKur } from './motor/model.js';
 import { sayfayiOku, sayfadaGoster } from './sayfa.js';
 const $ = (s) => document.querySelector(s), uzanti = globalThis.chrome?.scripting, sekme = Number(new URLSearchParams(location.search).get('sekme'));
-const depo = globalThis.chrome?.storage?.session;
+const bellek = {}, depo = globalThis.chrome?.storage?.session ?? { get: async () => ({ ...bellek }), set: async (v) => void Object.assign(bellek, v), remove: async (k) => void delete bellek[k] };
 // Panel uzantı dışında (demo sayfasında) da açılabilsin diye sayfa erişimi tek yerde toplanır.
 const calistir = async (func, ...args) => uzanti ? (await chrome.scripting.executeScript({ target: { tabId: sekme }, func, args }))[0].result : window.parent.sayfaKopru(func.name, args);
 const el = (ad, ozellik = {}, ...cocuk) => { const e = Object.assign(document.createElement(ad), ozellik); e.append(...cocuk.filter((c) => c != null)); return e; };
 
-const ayarOku = async () => (await depo?.get('ayar'))?.ayar ?? null;
+const ayarOku = async () => (await depo.get("ayar")).ayar ?? null;
 async function baslat() {
   const kutu = $('#sonuc'); kutu.replaceChildren(el('p', { textContent: 'Sayfa okunuyor.' }));
   let sayfa;
@@ -46,7 +46,7 @@ $('#ayar').onsubmit = async (o) => {
   o.preventDefault(); const f = o.target, a = { url: f.url.value.trim(), model: f.model.value.trim(), anahtar: f.anahtar.value.trim() };
   if (!a.url.startsWith('https://') || !a.model || !a.anahtar) { f.querySelector('.k').textContent = 'Adres https ile başlamalı, model ve anahtar dolu olmalı.'; return; }
   if (globalThis.chrome?.permissions && !(await chrome.permissions.request({ origins: [new URL(a.url).origin + '/*'] }))) return;
-  await depo?.set({ ayar: a }); f.hidden = true; baslat();
+  await depo.set({ ayar: a }); f.hidden = true; baslat();
 };
-$('#sil').onclick = async () => { await depo?.remove('ayar'); $('#ayar').reset(); $('#ayar').hidden = true; baslat(); };
+$('#sil').onclick = async () => { await depo.remove('ayar'); $('#ayar').reset(); $('#ayar').hidden = true; baslat(); };
 baslat();

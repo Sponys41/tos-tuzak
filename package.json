@@ -1,4 +1,4 @@
 { "name": "tos-tuzak", "version": "1.0.0", "type": "module", "private": true,
   "description": "Kullanım koşullarındaki riskli maddeleri alıntısıyla gösteren Chrome uzantısı",
-  "scripts": { "test": "node --test testler/*.test.mjs", "eval": "node eval/kos.mjs", "demo": "node demo/sunucu.mjs", "e2e": "node testler/uzanti-e2e.mjs", "video": "cypress run --browser electron" },
+  "scripts": { "test": "node --test testler/*.test.mjs", "eval": "node eval/kos.mjs", "demo": "node demo/sunucu.mjs", "e2e": "node testler/uzanti-e2e.mjs", "video": "node demo/video.mjs" },
   "devDependencies": { "playwright": "^1.50.0", "cypress": "^14.0.0" } }

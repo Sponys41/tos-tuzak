@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Sözleşme Tuzağı demo</title><style>body{margin:0;display:grid;grid-template-columns:1fr 390px;height:100vh}iframe{border:0;width:100%;height:100%}iframe+iframe{border-left:1px solid #999}</style></head>
+<body><iframe id="sayfa" title="İncelenen sayfa" src="tuzakli.html"></iframe><iframe id="panel" title="Uzantı paneli"></iframe>
+<script type="module">
+// Uzantı panelini kurulum yapmadan gösterir; uzantıyla aynı dosyaları kullanır.
+import * as islev from '/uzanti/sayfa.js';
+const s = document.getElementById('sayfa'), p = document.getElementById('panel');
+window.sayfaKopru = async (ad, arg) => s.contentWindow.eval(`(${islev[ad]})`)(...arg);
+const kaynak = new URLSearchParams(location.search).get('sayfa'); if (/^[\w-]+\.html$/.test(kaynak ?? '')) s.src = kaynak;
+s.addEventListener('load', () => { p.src = '/uzanti/panel.html'; });
+if (s.contentDocument?.readyState === 'complete' && s.contentDocument.body?.childElementCount) p.src = '/uzanti/panel.html';
+</script></body></html>

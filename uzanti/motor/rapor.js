@@ -26,8 +26,7 @@ export async function incele(metin, { model = null } = {}) {
   const skor = skorla(maddeler);
   return { skor, seviye: seviye(skor), maddeler: maddeler.sort((a, b) => b.agirlik - a.agirlik), manipulasyon: supheli.map((c) => c.metin), elenen: modelSonuc?.elenen ?? [], uyari, cumleSayisi: cumleler.length, sozlesmeMi: sozlesmeMi(cumleler), kip: modelSonuc?.gecerli ? 'kural ve model' : 'kural' };
 }
-const TOPLAM = Object.values(KATEGORILER).reduce((t, k) => t + k.agirlik, 0);
-export const skorla = (maddeler) => Math.round((100 * maddeler.filter((m) => m.kesin).reduce((t, m) => t + m.agirlik, 0)) / TOPLAM);
+export const skorla = (maddeler) => maddeler.filter((m) => m.kesin).reduce((t, m) => t + m.agirlik, 0);
 export const seviye = (s) => (s >= 60 ? 'yüksek' : s >= 30 ? 'orta' : 'düşük');
 function sozlesmeMi(c) {
   const t = c.map((x) => x.metin).join(' ');
