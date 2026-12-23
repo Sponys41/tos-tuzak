@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Sözleşme Tuzağı",
+  "version": "1.0.0",
+  "description": "Kullanım koşullarındaki riskli maddeleri alıntısıyla gösterir. Hukuki tavsiye vermez.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "arka.js", "type": "module" },
+  "action": { "default_title": "Bu sayfadaki sözleşmeyi incele" },
+  "side_panel": { "default_path": "panel.html" }
+}

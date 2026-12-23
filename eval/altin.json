@@ -1,0 +1,10 @@
+{
+  "aciklama": "Her belge için var olan madde türleri ve metindeki yerleri. Listede olmayan tür o belgede yok demektir.",
+  "belgeler": {
+    "mozilla": { "DEGISIKLIK": "Mozilla may decide to update these Terms", "YENILEME": "automatically renewing subscription services", "SORUMLULUK": "limited to $500", "FESIH": "suspend or end anyone’s access", "TAZMINAT": "indemnify and hold Mozilla harmless" },
+    "37signals": { "DEGISIKLIK": "We may update these Terms of Service", "SORUMLULUK": "the Company shall not be liable", "FESIH": "suspend or terminate your account and refuse", "FIYAT": "change the prices for existing customers" },
+    "medium": { "DEGISIKLIK": "We may make changes to these Terms", "TAHKIM": "mandatory arbitration provision", "SORUMLULUK": "we limit the total liability", "FESIH": "suspend or terminate your access to the Services with or without notice", "LISANS": "you grant Medium a nonexclusive", "TAZMINAT": "indemnify, defend and hold harmless Medium", "MAHKEME": "will be resolved in the state or federal courts of California" },
+    "github": { "DEGISIKLIK": "amend these Terms of Service at any time", "SORUMLULUK": "we will not be liable to you or any third party", "FESIH": "suspend or terminate your access to all or any part of the Website", "LISANS": "You grant GitHub and our Affiliates the right", "IADE_YOK": "There will be no refunds or credits", "TAZMINAT": "You agree to indemnify us", "MAHKEME": "exclusive jurisdiction and venue", "FIYAT": "prices are subject to change" },
+    "wordpress": { "DEGISIKLIK": "We may modify the Terms from time to time", "YENILEME": "it’ll automatically renew", "SORUMLULUK": "total liability is limited to", "FESIH": "We may terminate your access to all or any part", "LISANS": "You grant us a worldwide", "IADE_YOK": "there are no refunds and all payments are final", "TAZMINAT": "You agree to indemnify and hold harmless Automattic", "MAHKEME": "the proper venue for any disputes", "FIYAT": "We may change our fees at any time" }
+  }
+}

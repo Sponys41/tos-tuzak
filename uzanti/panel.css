@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;--z:light-dark(#f6f5f1,#17191c);--k:light-dark(#fff,#212428);--y:light-dark(#1c2024,#eceae4);--s:light-dark(#5a6068,#a6abb2);--c:light-dark(#d8d6ce,#3a3e44);--v:light-dark(#b45300,#ffb454);--kir:light-dark(#a81e1e,#ff8a80)}
+*{box-sizing:border-box}body{margin:0;background:var(--z);color:var(--y);font:15px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}h1{font-size:1rem;margin:0}
+button,input{font:inherit;color:inherit}button{border:1px solid var(--c);background:var(--k);border-radius:7px;padding:7px 11px;cursor:pointer}button:hover{border-color:var(--y)}button.ana{background:var(--y);color:var(--z);border-color:var(--y)}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+main{padding:12px 16px 24px;flex:1}form{padding:12px 16px;display:grid;gap:10px;border-bottom:1px solid var(--c)}form[hidden]{display:none}form p{margin:0}label{display:grid;gap:4px;font-weight:600}input{padding:8px;border:1px solid var(--s);border-radius:7px;background:var(--k);font-weight:400;min-width:0}
+.k{color:var(--s);font-size:.9rem}
+.skor{display:flex;align-items:baseline;gap:12px;margin:4px 0}.skor b{font-size:3.6rem;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.skor span{font-size:1.1rem;font-weight:650}
+.serit{height:8px;background:var(--c);border-radius:4px;overflow:hidden;margin:8px 0 10px}.serit i{display:block;height:100%;background:var(--v)}
+section{margin-top:22px}h2{font-size:1rem;margin:0 0 8px}
+details{background:var(--k);border:1px solid var(--c);border-radius:10px;margin-bottom:8px}summary{cursor:pointer;padding:11px 13px;font-weight:650;display:flex;justify-content:space-between;gap:10px}summary small{font-weight:400;color:var(--s);white-space:nowrap}
+details>div{padding:0 13px 13px}details p{margin:0 0 8px}blockquote{margin:10px 0 6px;padding:9px 11px;background:var(--z);border-radius:7px;font-family:Georgia,serif;overflow-wrap:anywhere}
+.not{border-radius:9px;padding:11px 13px;background:light-dark(#fff1d6,#3a2d14);margin-top:12px}.kotu{background:light-dark(#fde4e2,#431d1b)}.not p{margin:4px 0 0;overflow-wrap:anywhere}
+footer{position:sticky;bottom:0;background:var(--k);border-top:1px solid var(--c);padding:10px 16px;font-size:.88rem}

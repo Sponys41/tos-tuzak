@@ -1,0 +1,8 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sözleşme Tuzağı</title><link rel="stylesheet" href="panel.css"></head>
+<body><header><h1>Sözleşme Tuzağı</h1><button id="ayarDugme" aria-expanded="false" aria-controls="ayar">Ayarlar</button></header>
+<form id="ayar" hidden><p>Anahtar girmeden de çalışır. Kendi anahtarını girersen sözleşme metni seçtiğin servise gönderilir ve kuralların kaçırdığı maddeler de aranır.</p>
+<label>Servis adresi<input name="url" type="url" placeholder="https://openrouter.ai/api/v1"></label><label>Model<input name="model" placeholder="model adı"></label><label>API anahtarı<input name="anahtar" type="password" autocomplete="off"></label>
+<p class="k">Anahtar yalnızca tarayıcı açıkken bellekte tutulur, diske yazılmaz.</p><div><button class="ana">Kaydet</button> <button type="button" id="sil">Anahtarı sil</button></div></form>
+<main id="sonuc" aria-live="polite"><p>Sayfa okunuyor.</p></main>
+<footer>Bu uygulama <strong>hukuki tavsiye vermez</strong>. Karar vermeden önce maddenin tamamını oku, gerekirse avukata danış.</footer>
+<script type="module" src="panel.js"></script></body></html>
